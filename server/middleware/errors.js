@@ -1,0 +1,1 @@
+module.exports = (error, req, res, next) => { const status = error.status || (error.name === 'ValidationError' ? 400 : 500); res.status(status).json({ error: error.message || 'Internal server error' }); };

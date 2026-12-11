@@ -1,0 +1,3 @@
+function valueAt(data, path) { return path.split('.').reduce((value, key) => value == null ? undefined : value[key], data); }
+function evaluate(condition, data) { const left = valueAt(data, condition.field || ''); const right = condition.value; switch (condition.operator) { case 'equals': return left == right; case 'not_equals': return left != right; case 'greater_than': return Number(left) > Number(right); case 'less_than': return Number(left) < Number(right); case 'greater_or_equal': return Number(left) >= Number(right); case 'less_or_equal': return Number(left) <= Number(right); default: throw new Error('Unsupported condition operator'); } }
+module.exports = { evaluate };

@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "workflow-engine-server": "file:.."
+  }
+}
